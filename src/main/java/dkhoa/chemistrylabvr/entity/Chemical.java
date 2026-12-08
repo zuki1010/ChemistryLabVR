@@ -1,6 +1,7 @@
 package dkhoa.chemistrylabvr.entity;
 
 import dkhoa.chemistrylabvr.enums.ChemicalState;
+import dkhoa.chemistrylabvr.enums.ChemicalClass;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
@@ -37,6 +38,11 @@ public class Chemical {
     @Column(name = "state", nullable = false, length = Integer.MAX_VALUE)
     @Enumerated(EnumType.STRING)
     private ChemicalState state;
+
+    @NotNull
+    @Enumerated(EnumType.STRING)
+    @Column(name = "chemical_class", nullable = false, length = 20)
+    private ChemicalClass chemicalClass;
 
     @NotNull
     @Column(name = "color_hex", nullable = false, length = Integer.MAX_VALUE)

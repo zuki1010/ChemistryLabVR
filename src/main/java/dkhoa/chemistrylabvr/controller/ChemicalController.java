@@ -4,6 +4,7 @@ import dkhoa.chemistrylabvr.dto.projection.ChemicalDetail;
 import dkhoa.chemistrylabvr.dto.request.chemical.CreateChemical;
 import dkhoa.chemistrylabvr.dto.request.chemical.UpdateChemical;
 import dkhoa.chemistrylabvr.entity.Chemical;
+import dkhoa.chemistrylabvr.enums.ChemicalClass;
 import dkhoa.chemistrylabvr.service.ChemicalService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -25,8 +26,9 @@ public class ChemicalController {
     private final ChemicalService chemicalService;
 
     @GetMapping("/all")
-    public ResponseEntity<List<Chemical>> getAll() {
-        return ResponseEntity.ok(chemicalService.getAll());
+    public ResponseEntity<List<Chemical>> getAll(
+            @RequestParam(name = "chemicalClass", required = false) ChemicalClass chemicalClass) {
+        return ResponseEntity.ok(chemicalService.getAll(chemicalClass));
     }
 
     @GetMapping("/{id}")

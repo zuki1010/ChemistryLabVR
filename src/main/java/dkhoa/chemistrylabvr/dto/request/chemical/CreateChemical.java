@@ -1,6 +1,7 @@
 package dkhoa.chemistrylabvr.dto.request.chemical;
 
 import dkhoa.chemistrylabvr.enums.ChemicalState;
+import dkhoa.chemistrylabvr.enums.ChemicalClass;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -21,6 +22,8 @@ public class CreateChemical {
     private String formula;
     @NotNull(message = "Trạng thái của chất không được để trống!")
     private ChemicalState state;
+    @NotNull(message = "Phân loại hóa chất không được để trống")
+    private ChemicalClass chemical_class;
     @NotBlank(message = "Màu của chất không được để trống, nếu không màu vui lòng chọn màu trắng")
     @Pattern(regexp = "^#[0-9a-fA-F]{6}$", message = "Màu phải ở định dạng hexa")
     private String color_hex;

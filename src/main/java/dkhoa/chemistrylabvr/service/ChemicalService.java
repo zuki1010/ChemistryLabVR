@@ -5,6 +5,7 @@ import dkhoa.chemistrylabvr.dto.request.chemical.CreateChemical;
 import dkhoa.chemistrylabvr.dto.request.chemical.UpdateChemical;
 import dkhoa.chemistrylabvr.entity.Chemical;
 import dkhoa.chemistrylabvr.enums.ChemicalState;
+import dkhoa.chemistrylabvr.enums.ChemicalClass;
 import dkhoa.chemistrylabvr.exception.AppException;
 import dkhoa.chemistrylabvr.repository.ChemicalRepository;
 import lombok.RequiredArgsConstructor;
@@ -19,8 +20,10 @@ import java.util.List;
 public class ChemicalService {
     private final ChemicalRepository chemicalRepository;
 
-    public List<Chemical> getAll() {
-        return chemicalRepository.findAllByIsDeleted(false);
+    public List<Chemical> getAll(ChemicalClass chemicalClass) {
+        return chemicalClass == null
+                ? chemicalRepository.findAllByIsDeleted(false)
+                : chemicalRepository.findAllByIsDeletedAndChemicalClass(false, chemicalClass);
     }
 
     public ChemicalDetail getOne(Long id) {
@@ -43,6 +46,7 @@ public class ChemicalService {
         c.setName(dto.getName().trim());
         c.setFormula(dto.getFormula().trim());
         c.setState(dto.getState());
+        c.setChemicalClass(dto.getChemical_class());
         c.setColorHex(dto.getColor_hex().trim());
         c.setDescription(dto.getDescription());
         c.setUnityAssetId(unity_asset_id);
@@ -71,6 +75,7 @@ public class ChemicalService {
         c.setColorHex(dto.getColor_hex().trim());
         c.setDensity(dto.getDensity());
         c.setState(dto.getState());
+        c.setChemicalClass(dto.getChemical_class());
         c.setUnit(defaultUnitFor(dto.getState()));
         c.setDangerLevel(dto.getDanger_level());
         c.setDescription(dto.getDescription());

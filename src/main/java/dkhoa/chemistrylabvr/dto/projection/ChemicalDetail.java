@@ -6,6 +6,7 @@ public interface ChemicalDetail {
     String getName();
     String getFormula();
     String getState();
+    String getChemicalClass();
     String getColorHex();
     String getDescription();
     Instant getCreatedAt();

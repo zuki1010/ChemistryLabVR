@@ -2,6 +2,7 @@ package dkhoa.chemistrylabvr.repository;
 
 import dkhoa.chemistrylabvr.dto.projection.ChemicalDetail;
 import dkhoa.chemistrylabvr.entity.Chemical;
+import dkhoa.chemistrylabvr.enums.ChemicalClass;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
@@ -19,6 +20,8 @@ public interface ChemicalRepository extends JpaRepository<Chemical, Long> {
     boolean existsByFormula(String formula);
 
     List<Chemical> findAllByIsDeleted(Boolean isDeleted);
+
+    List<Chemical> findAllByIsDeletedAndChemicalClass(Boolean isDeleted, ChemicalClass chemicalClass);
 
     boolean findByFormula(String formula);
 
